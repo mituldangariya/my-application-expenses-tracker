@@ -1,0 +1,144 @@
+/* ================= PAGE ================= */
+
+.page-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  padding: 40px;
+}
+
+/* ================= CONTAINER ================= */
+
+.details-container {
+  background: white;
+  padding: 36px;
+  border-radius: 22px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* ================= HEADER ================= */
+
+.header-section {
+  position: relative;
+  margin-bottom: 32px;
+}
+
+.header-section h2 {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.back-btn {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #e5e7eb;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ================= SUMMARY ================= */
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 26px;
+  margin-bottom: 32px;
+}
+
+.card {
+  padding: 30px;
+  border-radius: 22px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, .14);
+  transition: .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+}
+
+.card h3 {
+  font-size: 34px;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.card span {
+  font-size: 15px;
+  letter-spacing: .5px;
+  opacity: .95;
+}
+
+/* COLORS */
+
+.income {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+}
+
+.expense {
+  background: linear-gradient(135deg, #ef4444, #991b1b);
+}
+
+.balance {
+  background: linear-gradient(135deg, #3b82f6, #1e40af);
+}
+
+/* ================= FILTER ================= */
+
+.filter-section {
+  margin-bottom: 22px;
+}
+
+.filter-section select {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+}
+
+/* ================= TABLE ================= */
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+thead {
+  background: #f1f5f9;
+}
+
+th {
+  padding: 15px 18px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+td {
+  padding: 15px 18px;
+  color: #1e293b;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* ================= EMPTY ================= */
+
+.empty {
+  text-align: center;
+  padding: 32px;
+  color: #64748b;
+}

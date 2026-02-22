@@ -1,0 +1,198 @@
+.dashboard {
+  padding: 40px;
+  background: linear-gradient(to right, #eef2f7, #f8fafc);
+  min-height: 100vh;
+  border-radius: 14px;
+}
+
+.dashboard-main {
+  max-width: 1300px;
+  margin: auto;
+}
+
+.dashboard-title {
+  margin-bottom: 35px;
+  font-size: 30px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* ================= CARDS ================= */
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+.card {
+  padding: 28px;
+  border-radius: 18px;
+  color: white;
+  text-align: center;
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.income-card {
+  background: linear-gradient(135deg, #22c55e, #15803d);
+}
+
+.expense-card {
+  background: linear-gradient(135deg, #ef4444, #991b1b);
+}
+
+.balance-card {
+  background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+}
+
+.total-card {
+  background: linear-gradient(135deg, #ec4899, #9d174d);
+}
+
+/* ================= CHARTS ================= */
+
+.charts-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 35px;
+}
+
+.modern-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease;
+}
+
+.modern-card:hover {
+  transform: translateY(-6px);
+}
+
+.chart-header {
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 18px;
+  color: #374151;
+}
+
+.budget-info {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.budget-info p {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.budget-info span {
+  color: #6b7280;
+}
+
+.empty-text {
+  text-align: center;
+  margin-top: 100px;
+  color: #9ca3af;
+}
+
+.modern-card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+  transition: 0.3s ease;
+}
+
+.modern-card:hover {
+  transform: translateY(-5px);
+}
+
+.chart-header h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.empty-text {
+  text-align: center;
+  color: #9ca3af;
+  padding: 50px 0;
+}
+
+.budget-info {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.budget-info .percent {
+  font-size: 22px;
+  font-weight: 700;
+  color: black;
+}
+
+.budget-info .amounts {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.positive {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.negative {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.date-filter {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.date-filter input {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  /* margin-top: -104px;
+  margin-left: 79%; */
+}
+
+.clear-btn {
+  padding: 8px 14px;
+  background: #ef4444;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+}
+
+
+
+.filters-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.filters-row input,
+.filters-row select {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: white;
+}
+
+

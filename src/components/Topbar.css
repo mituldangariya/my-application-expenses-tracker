@@ -1,0 +1,16 @@
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 40px;
+  background: #0f172a;
+  border-bottom: 1px solid #1e293b;
+}
+
+.topbar h2 {
+  color: #4f9cf9;
+}
+
+.profile {
+  color: white;
+}
