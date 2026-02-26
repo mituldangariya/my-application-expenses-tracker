@@ -31,43 +31,43 @@ export default function Register() {
     navigate("/login");
   };
 
- return (
-  <div className="register-container">
-    <form onSubmit={handleSubmit} className="register-box">
-      <h2>Create Account</h2>
+  return (
+    <div className="register-container">
+      <form onSubmit={handleSubmit} className="register-box">
+        <h2>Create Account</h2>
 
-      <input
-        type="text"
-        placeholder="Full Name"
-        value={form.name}
-        onChange={(e) => setForm({ ...form, name: e.target.value })}
-        required
-      />
+        <input
+          type="text"
+          placeholder="Full Name"
+          value={form.name}
+          onChange={(e) => setForm({ ...form, name: e.target.value })}
+          required
+        />
 
-      <input
-        type="email"
-        placeholder="Email Address"
-        value={form.email}
-        onChange={(e) => setForm({ ...form, email: e.target.value })}
-        required
-      />
+        <input
+          type="email"
+          placeholder="Email Address"
+          value={form.email}
+          onChange={(e) => setForm({ ...form, email: e.target.value })}
+          required
+        />
 
-      <input
-        type="password"
-        placeholder="Create Password"
-        value={form.password}
-        onChange={(e) => setForm({ ...form, password: e.target.value })}
-        required
-      />
+        <input
+          type="password"
+          placeholder="Create Password"
+          value={form.password}
+          onChange={(e) => setForm({ ...form, password: e.target.value })}
+          required
+        />
 
-      <button type="submit">Register</button>
+        <button type="submit">Register</button>
 
-      <div className="login-link">
-        Already have an account?{" "}
-        <Link to="/login">Login</Link>
-      </div>
-    </form>
-  </div>
-);
+        <div className="login-link">
+          Already have an account?{" "}
+          <Link to="/login">Login</Link>
+        </div>
+      </form>
+    </div>
+  );
 
 }

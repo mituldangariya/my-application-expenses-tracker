@@ -18,14 +18,15 @@ export default function AdminUserDetails() {
 
   if (!user) return <div>User not found</div>;
 
-  /* 🔥 LOAD BY EMAIL (your data is stored by email) */
+  /* ================= LOAD ================= */
+
   const allTransactions: Transaction[] =
     getUserTransactions(user.email);
 
-  /* FILTER */
-  const [typeFilter, setTypeFilter] = useState<
-    "all" | "income" | "expense"
-  >("all");
+  /* ================= FILTER ================= */
+
+  const [typeFilter, setTypeFilter] =
+    useState<"all" | "income" | "expense">("all");
 
   const filtered = useMemo(() => {
     return allTransactions.filter((t) =>
@@ -33,7 +34,8 @@ export default function AdminUserDetails() {
     );
   }, [allTransactions, typeFilter]);
 
-  /* TOTALS */
+  /* ================= TOTALS ================= */
+
   const totalIncome = filtered
     .filter((t) => t.type === "income")
     .reduce((s, t) => s + Number(t.amount), 0);
@@ -42,23 +44,43 @@ export default function AdminUserDetails() {
     .filter((t) => t.type === "expense")
     .reduce((s, t) => s + Number(t.amount), 0);
 
+  /* ================= PAGINATION ================= */
+
+  const [currentPage, setCurrentPage] = useState(1);
+  const rowsPerPage = 5;
+
+  const totalPages = Math.ceil(
+    filtered.length / rowsPerPage
+  );
+
+  const paginatedData = filtered.slice(
+    (currentPage - 1) * rowsPerPage,
+    currentPage * rowsPerPage
+  );
+
+  /* Reset page when filter changes */
+  useState(() => setCurrentPage(1));
+
+  /* ================= UI ================= */
+
   return (
     <div className="page-wrapper">
-      <button onClick={() => navigate("/admin/users")}>
-        ← Back
-      </button>
 
-      <h2>{user.name} - Transactions</h2>
+      {/* BACK BUTTON */}
+      <div className="header-section">
+        <button
+          className="back-btn"
+          onClick={() => navigate("/admin/users")}
+        >
+          ← Back
+        </button>
 
-      {/* <div className="summary-cards">
-        <div className="card income">₹ {totalIncome}</div>
-        <div className="card expense">₹ {totalExpense}</div>
-        <div className="card balance">
-          ₹ {totalIncome - totalExpense}
-        </div>
-      </div> */}
+        <h2>{user.name} - Transactions</h2>
+      </div>
 
+      {/* SUMMARY */}
       <div className="summary-cards">
+
         <div className="card income">
           <h3>₹ {totalIncome}</h3>
           <span>Income</span>
@@ -73,46 +95,96 @@ export default function AdminUserDetails() {
           <h3>₹ {totalIncome - totalExpense}</h3>
           <span>Balance</span>
         </div>
-      </div>
-      <select
-        value={typeFilter}
-        onChange={(e) =>
-          setTypeFilter(e.target.value as any)
-        }
-      >
-        <option value="all">All</option>
-        <option value="income">Income</option>
-        <option value="expense">Expense</option>
-      </select>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Title</th>
-            <th>Amount</th>
-            <th>Type</th>
-            <th>Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filtered.length === 0 ? (
+      </div>
+
+      {/* FILTER */}
+      <div className="filter-section">
+        <select
+          value={typeFilter}
+          onChange={(e) =>
+            setTypeFilter(e.target.value as any)
+          }
+        >
+          <option value="all">All</option>
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+      </div>
+
+      {/* TABLE */}
+      <div className="table-wrapper">
+        <table>
+          <thead>
             <tr>
-              <td colSpan={4}>No transactions</td>
+              <th>Title</th>
+              <th>Amount</th>
+              <th>Type</th>
+              <th>Date</th>
             </tr>
-          ) : (
-            filtered.map((t) => (
-              <tr key={t.id}>
-                <td>{t.title}</td>
-                <td>₹ {t.amount}</td>
-                <td>{t.type}</td>
-                <td>
-                  {new Date(t.date).toLocaleDateString()}
+          </thead>
+
+          <tbody>
+            {paginatedData.length === 0 ? (
+              <tr>
+                <td colSpan={4} className="empty">
+                  No transactions
                 </td>
               </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+            ) : (
+              paginatedData.map((t) => (
+                <tr key={t.id}>
+                  <td>{t.title}</td>
+                  <td>₹ {t.amount}</td>
+                  <td>{t.type}</td>
+                  <td>
+                    {new Date(t.date).toLocaleDateString()}
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      {/* ================= PAGINATION UI ================= */}
+
+      {totalPages > 1 && (
+        <div className="pagination">
+
+          <button
+            disabled={currentPage === 1}
+            onClick={() =>
+              setCurrentPage((p) => p - 1)
+            }
+          >
+            Prev
+          </button>
+
+          {Array.from({ length: totalPages }).map((_, i) => (
+            <button
+              key={i}
+              className={
+                currentPage === i + 1 ? "active-page" : ""
+              }
+              onClick={() => setCurrentPage(i + 1)}
+            >
+              {i + 1}
+            </button>
+          ))}
+
+          <button
+            disabled={currentPage === totalPages}
+            onClick={() =>
+              setCurrentPage((p) => p + 1)
+            }
+          >
+            Next
+          </button>
+
+        </div>
+      )}
+
     </div>
   );
 }
